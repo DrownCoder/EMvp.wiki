@@ -64,4 +64,4 @@ public Object getBindItem(int pos, PersonModel model) {
     return model;
 }
 ```
-实现自己的IMixStrategy策略，即可完成不同楼层之间的打通，具体可以查看[Demo]()
+实现自己的IMixStrategy策略，即可完成不同楼层之间的打通，具体可以查看[Demo](https://github.com/DrownCoder/EMvp/blob/master/app/src/main/java/com/study/xuan/emvp/activity/mix/MixActivity.java)
