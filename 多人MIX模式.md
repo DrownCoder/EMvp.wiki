@@ -10,7 +10,31 @@ public interface IMixStrategy<T> {
 }
 ```
 ### 1.int getComponentId(int type)
-这里要区分一下type和ComponentId,在RecyclerView中getItemType返回的Type是唯一对象，和组件一一对应，所以才有了个人模式的出现，防止多人开发时定义Type时的冲突问题，所以常常可能PersonA的VH1->1，PersonB的VHA->1,这时的1指的就是**ComponentId**,而当我们需要将两个楼层混和使用时，常常会以一个为准，比如VH1(PersonA),ComponentID=1,Type=1,VHA(PersonB),ComponentID=1,Type=1+a.size(PersonA的楼层总数)=2，当然这种转换策略我们可以自定义。  
+这里要区分一下type和ComponentId,在RecyclerView中getItemType返回的Type是唯一对象，和组件一一对应，所以才有了个人模式的出现，防止多人开发时定义Type时的冲突问题。
+
+| ViewHolder | 页面 | ComponentId | type |
+| ------ | ------ | ------ |------ |
+| ProductVH1 | ProductActivity | 1 | 1 |
+| ProductVH2 | ProductActivity | 2 | 2 |
+| ProductVH3 | ProductActivity | 3 | 3 |
+| CommentVH1 | CommentActivity | 1 | 1 |
+| CommentVH2 | CommentActivity | 2 | 2 |
+| CommentVH3 | CommentActivity | 3 | 3 |
+| CommentVH4 | CommentActivity | 4 | 4 |
+
+而当我们需要将两个页面的楼层混和使用时，常常会以一个为准，比如
+
+| ViewHolder | 页面 | ComponentId | type |
+| ------ | ------ | ------ | ------ |
+| ProductVH1 | MixActivity | 1 | 1 |
+| ProductVH2 | MixActivity | 2 | 2 |
+| ProductVH3 | MixActivity | 3 | 3 |
+| CommentVH1 | MixActivity | 1 | 1+3=4 |
+| CommentVH2 | MixActivity | 2 | 2+3=5 |
+| CommentVH3 | MixActivity | 3 | 3+3=6 |
+| CommentVH4 | MixActivity | 4 | 4+3=7 |
+
+当然这种转换策略我们可以自定义。  
 所以`getComponentId(int type)`返回的就是Type->ComponentId的过程
 ```
 public int getComponentId(int type) {
