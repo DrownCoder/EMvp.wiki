@@ -1,1 +1,1 @@
-欢迎提issues和PR
+欢迎Star👏～欢迎提issues和PR
