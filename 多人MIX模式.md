@@ -48,16 +48,20 @@ public int getComponentId(int type) {
 }
 ```
 ### 2.Class<?> attachClass(int type)
+关于绑定可以的使用可以查看[个人模式](https://github.com/DrownCoder/EMvp/wiki/%E4%B8%AA%E4%BA%BA%E6%A8%A1%E5%BC%8F%EF%BC%8C%E9%81%BF%E5%85%8DID%E9%87%8D%E5%A4%8D)
 获取对应Type的Class对象。
-```
-1.ClassA - VH1/VH2/VH3/VH4
-2.ClassB - VHA/VHB/VHC/VHD
-3.全局 - VHa/VHb/VHc/VHd
 
-对应的 当VH1和VHA和VHc混合的时候，假如VH1->1,VHA->2,VHc->3
+| ViewHolder | attach | 模式 | type |
+| ------ | ------ | ------ | ------ |
+| ProductVH1 | Product.class | 个人模式 | 1 |
+| ProductVH2 | Product.class | 个人模式 | 2 |
+| ProductVH3 | Product.class | 个人模式 | 3 |
+| CommentVH1 | Comment.class | 个人模式 | 4 |
+| CommentVH2 | Comment.class | 个人模式 | 5 |
+| CommentVH3 | Comment.class | 个人模式 | 6 |
+| CommentVH4 | Comment.class | 个人模式 | 7 |
+| BannerVH | null | 全局模式 | 8 |
 
-该方法返回的就是当前type下对应的Class，1->ClassA,2->ClassB,3->null
-```
 ```
 @Override
 public Class<?> attachClass(int type) {
@@ -71,7 +75,19 @@ public Class<?> attachClass(int type) {
 }
 ```
 ### 3.Object getBindItem(int pos, T t);
-经常我们一个RecyclerView的所有楼层对应于一种Model，比如PersonA->Product,PresonB->Comment,PersonA的VH1(Product)和PersonB的VHA(Comment)需要混合使用的时候，这时候我们混合的RecyclerView的MixModel，一般有两种处理方式，**继承**和**组合**。
+经常我们一个RecyclerView的所有楼层对应于一种Model
+
+| ViewHolder | Model | type |
+| ------ | ------ | ------ |
+| ProductVH1 | Product | 1 |
+| ProductVH2 | Product | 2 |
+| ProductVH3 | Product | 3 |
+| CommentVH1 | Comment | 4 |
+| CommentVH2 | Comment | 5 |
+| CommentVH3 | Comment | 6 |
+| CommentVH4 | Comment | 7 |
+
+需要混合使用的时候，这时候我们混合的RecyclerView的MixModel，一般有两种处理方式，**继承**和**组合**。
 * 1.继承
 将Comment和Product类都继承于MixModel即可
 * 2.组合
